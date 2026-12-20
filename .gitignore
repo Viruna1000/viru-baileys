@@ -1,0 +1,7 @@
+node_modules/
+sessions/
+media/*.pcm
+media/*.h264
+.env
+*.log
+*.tgz

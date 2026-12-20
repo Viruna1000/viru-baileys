@@ -1,0 +1,91 @@
+{
+  "name": "viru-baileys",
+  "version": "1.0.0",
+  "description": "VIRU Baileys by VIRU DEV — Ultra-lightweight multi-tenant WhatsApp bot SDK with VoIP audio/video auto-answer, rich interactive messages, AI responses, multi-DB auth, and Heroku 512MB RAM optimization for up to 50 concurrent bots.",
+  "author": "VIRU DEV",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./pool": {
+      "types": "./dist/pool/index.d.ts",
+      "default": "./dist/pool/index.js"
+    },
+    "./calls": {
+      "types": "./dist/calls/index.d.ts",
+      "default": "./dist/calls/index.js"
+    },
+    "./messages": {
+      "types": "./dist/messages/index.d.ts",
+      "default": "./dist/messages/index.js"
+    },
+    "./auth": {
+      "types": "./dist/auth/index.d.ts",
+      "default": "./dist/auth/index.js"
+    },
+    "./commands": {
+      "types": "./dist/commands/index.d.ts",
+      "default": "./dist/commands/index.js"
+    },
+    "./security": {
+      "types": "./dist/security/index.d.ts",
+      "default": "./dist/security/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "viru-audit": "./scripts/security-audit.mjs",
+    "viru-preencode": "./scripts/pre-encode.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --max-old-space-size=384 --optimize-for-size --expose-gc dist/server.js",
+    "test": "node --test dist/tests/*.test.js",
+    "test:all": "npm run build && npm test",
+    "bench:50": "node --max-old-space-size=384 --optimize-for-size --expose-gc scripts/benchmark-50.mjs",
+    "audit:deps": "node scripts/security-audit.mjs ./node_modules/baileys ./node_modules/baileys-voip",
+    "preencode": "node scripts/pre-encode.mjs"
+  },
+  "dependencies": {
+    "baileys": "^7.2.4",
+    "baileys-voip": "^0.1.2",
+    "lru-cache": "^11.0.2"
+  },
+  "optionalDependencies": {
+    "node-datachannel": ">=0.33.6"
+  },
+  "peerDependencies": {
+    "mongodb": ">=6.0.0",
+    "pg": ">=8.11.0",
+    "better-sqlite3": ">=9.0.0",
+    "sharp": ">=0.33.0"
+  },
+  "peerDependenciesMeta": {
+    "mongodb": { "optional": true },
+    "pg": { "optional": true },
+    "better-sqlite3": { "optional": true },
+    "sharp": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  },
+  "keywords": [
+    "viru-baileys",
+    "viru-dev",
+    "whatsapp",
+    "bot",
+    "voip",
+    "multi-tenant",
+    "heroku"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "VIRU Baileys (VIRU DEV)",
+  "description": "Multi-tenant WhatsApp Bot SDK & Server (up to 50 bots on a 512MB Heroku dyno) with VoIP audio/video auto-answer, interactive menus, carousels, AI rich responses, and MongoDB/Postgres auth.",
+  "repository": "https://github.com/your-username/viru-baileys",
+  "keywords": ["whatsapp", "baileys", "voip", "bot", "multi-tenant", "heroku", "viru-dev"],
+  "buildpacks": [
+    { "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest.git" },
+    { "url": "heroku/nodejs" }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "env": {
+    "VIRU_API_KEY": {
+      "description": "Secret API key required in x-api-key header for /bots and /stats endpoints.",
+      "generator": "secret"
+    },
+    "VIRU_AUTH_MODE": {
+      "description": "Session storage backend: mongo, postgres, sqlite, or memory.",
+      "value": "mongo"
+    },
+    "MONGODB_URI": {
+      "description": "MongoDB Atlas connection string (shared pool across all 50 bots).",
+      "required": false
+    },
+    "VIRU_MAX_BOTS": {
+      "description": "Maximum concurrent bots in one dyno.",
+      "value": "50"
+    },
+    "VIRU_MAX_GLOBAL_CALLS": {
+      "description": "Maximum simultaneous active VoIP calls across all 50 bots (keep 2-3 on 512MB RAM).",
+      "value": "2"
+    },
+    "VIRU_MAX_CONCURRENT_CONNECTS": {
+      "description": "Staggered connection batch size to prevent boot CPU/RAM spikes.",
+      "value": "5"
+    },
+    "VIRU_ALLOW_LIVE_FFMPEG": {
+      "description": "Set false on 512MB dynos when using pre-encoded .pcm and .h264 call clips.",
+      "value": "false"
+    },
+    "VIRU_CALL_AUDIO": {
+      "description": "Path to pre-encoded 16kHz mono s16le .pcm clip (or audio file if live FFmpeg enabled).",
+      "required": false
+    },
+    "VIRU_CALL_VIDEO": {
+      "description": "Path to pre-encoded H.264 Constrained Baseline .h264 clip (or .mp4 if live FFmpeg enabled).",
+      "required": false
+    },
+    "VIRU_OWNERS": {
+      "description": "Comma-separated owner phone digits (e.g. 94771234567).",
+      "required": false
+    }
+  }
+}
